@@ -254,8 +254,27 @@
                         </div>
                     </div>
 
+                    <!-- Not Attending Fields (Visible if No) -->
+                    <div id="not-attending-fields" class="hidden">
+                        <div class="form-section">
+                            <h4>¿Quiénes no podrán asistir?</h4>
+                            <div id="not-attending-list">
+                                <div class="not-attending-item">
+                                    <h5>Persona 1</h5>
+                                    <input type="text" name="na_name_1" placeholder="Nombre" required>
+                                    <input type="text" name="na_lastname_1" placeholder="Apellido" required>
+                                    <input type="number" name="na_dni_1" placeholder="DNI" required>
+                                </div>
+                            </div>
+                            <button type="button" class="btn-add" onclick="addNotAttending()">+ Agregar Otra
+                                Persona</button>
+                        </div>
+                    </div>
+
                     <!-- Message only if No (or always visible) -->
-                    <textarea id="message" placeholder="Dejale un mensaje a la cumpleañera..."></textarea>
+                    <textarea id="message" maxlength="300"
+                        placeholder="Dejale un mensaje a la cumpleañera"></textarea>
+                    <div id="char-count" class="char-count">0/300</div>
 
                     <button type="submit" class="btn btn-primary btn-block">Enviar Confirmación</button>
                 </form>

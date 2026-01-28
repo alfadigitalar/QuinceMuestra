@@ -82,18 +82,42 @@ function copyToClipboard(text) {
 
 // --- Feature: Advanced RSVP ---
 function toggleForm(isAttending) {
-  const fields = document.getElementById("attending-fields");
-  const inputs = fields.querySelectorAll("input");
+  const attendingFields = document.getElementById("attending-fields");
+  const notAttendingFields = document.getElementById("not-attending-fields");
+  const attendingInputs = attendingFields.querySelectorAll("input");
+  const notAttendingInputs = notAttendingFields.querySelectorAll("input");
 
   if (isAttending) {
-    fields.classList.remove("hidden");
-    inputs.forEach((i) => (i.required = true));
+    attendingFields.classList.remove("hidden");
+    notAttendingFields.classList.add("hidden");
+    attendingInputs.forEach((i) => (i.required = true));
+    notAttendingInputs.forEach((i) => (i.required = false));
     // Companions might be hidden, don't require them yet
     toggleCompanions();
   } else {
-    fields.classList.add("hidden");
-    inputs.forEach((i) => (i.required = false));
+    attendingFields.classList.add("hidden");
+    notAttendingFields.classList.remove("hidden");
+    attendingInputs.forEach((i) => (i.required = false));
+    notAttendingInputs.forEach((i) => (i.required = true));
   }
+}
+
+function addNotAttending() {
+  const list = document.getElementById("not-attending-list");
+  const count = list.children.length + 1;
+
+  const div = document.createElement("div");
+  div.className = "not-attending-item";
+  div.innerHTML = `
+        <button type="button" class="btn-remove" onclick="this.parentElement.remove()">
+            <i class="fas fa-times"></i>
+        </button>
+        <h5>Persona ${count}</h5>
+        <input type="text" name="na_name_${count}" placeholder="Nombre" required>
+        <input type="text" name="na_lastname_${count}" placeholder="Apellido" required>
+        <input type="number" name="na_dni_${count}" placeholder="DNI" required>
+    `;
+  list.appendChild(div);
 }
 
 function toggleCompanions() {
@@ -135,3 +159,15 @@ document.getElementById("rsvp-form").addEventListener("submit", function (e) {
   e.preventDefault();
   showAlert("¡Muchas Gracias!", "Tu confirmación ha sido enviada con éxito.");
 });
+
+// Character Counter
+const messageInput = document.getElementById("message");
+const charCount = document.getElementById("char-count");
+
+messageInput.addEventListener("input", function () {
+  const currentLength = this.value.length;
+  charCount.textContent = `${currentLength}/300`;
+});
+
+// Initialize form state
+toggleForm(true);

@@ -388,12 +388,19 @@ h4 {
   font-size: 1.1rem;
 }
 
-/* Dynamic Companions */
-.companion-item {
+/* Dynamic Companions & Not Attending */
+.companion-item,
+.not-attending-item {
   border-top: 1px dashed #ddd;
   padding-top: 1rem;
   margin-top: 1rem;
   position: relative;
+}
+
+.not-attending-item:first-child {
+  border-top: none;
+  padding-top: 0;
+  margin-top: 0;
 }
 
 .btn-add {
@@ -441,6 +448,19 @@ input:focus,
 textarea:focus {
   outline: none;
   border-color: var(--accent-color);
+}
+
+textarea {
+  resize: none;
+  height: 120px;
+}
+
+.char-count {
+  text-align: right;
+  font-size: 0.8rem;
+  color: #999;
+  margin-top: -10px;
+  margin-bottom: 1rem;
 }
 
 /* Custom Checkbox */
